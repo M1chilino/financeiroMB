@@ -1,0 +1,38 @@
+/* Ajustes deste app sobre o sistema visual (base.css) */
+.tela-cheia { flex: 1; display: grid; place-items: center; overflow: auto; padding: var(--e5); }
+.login { width: min(380px, 100%); padding: var(--e5); background: var(--fundo-elevado); border: 1px solid var(--borda); border-radius: var(--r-grande); box-shadow: var(--sombra-2); }
+.login h1 { margin-bottom: var(--e1); }
+.login form { display: flex; flex-direction: column; gap: var(--e3); margin-top: var(--e4); }
+.cartao { background: var(--fundo-elevado); border: 1px solid var(--borda); border-radius: var(--r-cartao); box-shadow: var(--sombra-1); }
+.conta-celular { display: none; }
+
+@media (max-width: 760px) {
+  :root { --alvo: 44px; }
+  body { flex-direction: column; height: 100dvh; }
+  input:not([type=checkbox]), select, textarea, .campo > input { font-size: 16px; }
+
+  /* a lateral vira barra inferior */
+  .lateral {
+    order: 2; width: 100%; border-right: 0; border-top: 1px solid var(--borda);
+    padding: var(--e1) max(var(--e1), env(safe-area-inset-right)) calc(var(--e1) + env(safe-area-inset-bottom)) max(var(--e1), env(safe-area-inset-left));
+  }
+  .marca-app, .lateral-rodape { display: none; }
+  .nav { flex: none; flex-direction: row; margin: 0; padding: 0; overflow: visible; }
+  .nav .item { flex: 1; min-width: 0; flex-direction: column; justify-content: center; gap: 2px; min-height: 52px; padding: 0 2px; font-size: 11px; text-align: center; }
+  .nav .item span { max-width: 100%; }
+
+  #app { min-height: 0; }
+  .topo { height: calc(56px + env(safe-area-inset-top)); padding-top: env(safe-area-inset-top); }
+  .corpo { padding: calc(56px + env(safe-area-inset-top) + var(--e4)) max(var(--e4), env(safe-area-inset-right)) var(--e6) max(var(--e4), env(safe-area-inset-left)); }
+  .toasts { left: var(--e4); right: var(--e4); bottom: calc(76px + env(safe-area-inset-bottom)); align-items: center; }
+  .conta-celular { display: block; margin-top: var(--e4); padding: var(--e4); }
+  .conta-celular .btn { width: 100%; }
+  .tela-cheia { padding-top: max(var(--e5), env(safe-area-inset-top)); }
+}
+
+a.item { color: inherit; text-decoration: none; }
+a.item.ativo { color: var(--accent-texto); }
+@media (max-width: 760px) {
+  .nav .item span { font-size: 0; }
+  .nav .item span::after { content: attr(data-curto); font-size: 11px; }
+}

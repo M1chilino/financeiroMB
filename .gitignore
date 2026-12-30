@@ -1,0 +1,11 @@
+# documentos que ficam só no computador
+PLANO.md
+PROMPTS.md
+DESIGN.md
+
+node_modules/
+dist/
+dev-dist/
+*.log
+.env*
+.claude/

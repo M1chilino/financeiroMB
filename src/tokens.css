@@ -1,0 +1,106 @@
+/* Tokens de design. Para trocar a cor de destaque, mude só --accent: as variações (botão, link, fundo suave) são derivadas dela. */
+:root {
+  --accent: #0A84FF;
+  --accent-texto: #fff;
+  /* derivadas: escurecidas/clareadas para manter contraste AA com qualquer --accent */
+  --accent-botao: color-mix(in srgb, var(--accent) 80%, #000);
+  --accent-link: color-mix(in srgb, var(--accent) 78%, #000);
+  --accent-suave: color-mix(in srgb, var(--accent) 14%, transparent);
+
+  --verde: #1a7232;
+  --verde-fundo: #e3f6e8;
+  --amarelo: #8a5a00;
+  --amarelo-fundo: #fff2d1;
+  --vermelho: #c00013;
+  --vermelho-fundo: #ffe5e7;
+
+  --fundo: #f5f5f7;
+  --fundo-elevado: #ffffff;
+  --fundo-sutil: #f0f0f3;
+  --fundo-hover: rgba(0, 0, 0, .045);
+  --zebra: rgba(0, 0, 0, .018);
+  --lateral: rgba(236, 236, 240, .72);
+  --vidro: rgba(245, 245, 247, .72);
+  --thead: rgba(250, 250, 252, .92);
+  --campo: #ffffff;
+  --seg-fundo: rgba(118, 118, 128, .12);
+  --pilula: #ffffff;
+  --vermelho-botao: #c00013;
+  --toast-fundo: rgba(29, 29, 31, .94);
+  --toast-texto: #f5f5f7;
+
+  --texto: #1d1d1f;
+  --texto-2: #57575c;                 /* rótulos e textos secundários (AA sobre --fundo) */
+  --texto-3: #6e6e73;
+  --borda: rgba(0, 0, 0, .1);
+  --borda-forte: rgba(0, 0, 0, .16);
+
+  --sombra-1: 0 1px 2px rgba(0, 0, 0, .05), 0 1px 1px rgba(0, 0, 0, .03);
+  --sombra-2: 0 1px 2px rgba(0, 0, 0, .04), 0 4px 12px rgba(0, 0, 0, .06), 0 12px 28px rgba(0, 0, 0, .05);
+  --sombra-3: 0 2px 6px rgba(0, 0, 0, .06), 0 16px 40px rgba(0, 0, 0, .14), 0 40px 80px rgba(0, 0, 0, .12);
+
+  --fonte: "Inter", "Segoe UI Variable Text", "Segoe UI Variable", system-ui, sans-serif;
+  --fs-titulo: 28px;
+  --fs-sub: 17px;
+  --fs-corpo: 14px;
+  --fs-rotulo: 12px;
+
+  --r-cartao: 14px;
+  --r-grande: 18px;
+  --r-controle: 10px;
+  --r-pilula: 999px;
+
+  /* grade de 8 px */
+  --e1: 4px; --e2: 8px; --e3: 12px; --e4: 16px; --e5: 24px; --e6: 32px; --e7: 48px;
+
+  --mola: cubic-bezier(.32, .72, 0, 1);
+  --t-rapida: 150ms;
+  --t-media: 220ms;
+  --alvo: 36px;
+
+  color-scheme: light;
+}
+
+/* Modo escuro: automático (sistema) ou forçado pelo toggle (data-tema na <html>) */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema="claro"]) {
+    --accent-link: color-mix(in srgb, var(--accent) 70%, #fff);
+    --verde: #4cd964; --verde-fundo: rgba(48, 209, 88, .16);
+    --amarelo: #ffd60a; --amarelo-fundo: rgba(255, 214, 10, .14);
+    --vermelho: #ff8a80; --vermelho-fundo: rgba(255, 69, 58, .16); --vermelho-botao: #d70015;
+    --fundo: #1c1c1e; --fundo-elevado: #2a2a2d; --fundo-sutil: #323236;
+    --fundo-hover: rgba(255, 255, 255, .06); --zebra: rgba(255, 255, 255, .022);
+    --lateral: rgba(40, 40, 43, .72); --vidro: rgba(28, 28, 30, .72); --thead: rgba(42, 42, 45, .94);
+    --campo: #1f1f22;
+    --seg-fundo: rgba(118, 118, 128, .24); --pilula: #636366;
+    --toast-fundo: rgba(72, 72, 74, .96); --toast-texto: #f5f5f7;
+    --texto: #f5f5f7; --texto-2: #b4b4ba; --texto-3: #9a9aa0;
+    --borda: rgba(255, 255, 255, .1); --borda-forte: rgba(255, 255, 255, .18);
+    --sombra-1: 0 1px 2px rgba(0, 0, 0, .4);
+    --sombra-2: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .35);
+    --sombra-3: 0 2px 6px rgba(0, 0, 0, .3), 0 24px 60px rgba(0, 0, 0, .55);
+    color-scheme: dark;
+  }
+}
+:root[data-tema="escuro"] {
+  --accent-link: color-mix(in srgb, var(--accent) 70%, #fff);
+  --verde: #4cd964; --verde-fundo: rgba(48, 209, 88, .16);
+  --amarelo: #ffd60a; --amarelo-fundo: rgba(255, 214, 10, .14);
+  --vermelho: #ff8a80; --vermelho-fundo: rgba(255, 69, 58, .16); --vermelho-botao: #d70015;
+  --fundo: #1c1c1e; --fundo-elevado: #2a2a2d; --fundo-sutil: #323236;
+  --fundo-hover: rgba(255, 255, 255, .06); --zebra: rgba(255, 255, 255, .022);
+  --lateral: rgba(40, 40, 43, .72); --vidro: rgba(28, 28, 30, .72); --thead: rgba(42, 42, 45, .94);
+  --campo: #1f1f22;
+  --seg-fundo: rgba(118, 118, 128, .24); --pilula: #636366;
+  --toast-fundo: rgba(72, 72, 74, .96); --toast-texto: #f5f5f7;
+  --texto: #f5f5f7; --texto-2: #b4b4ba; --texto-3: #9a9aa0;
+  --borda: rgba(255, 255, 255, .1); --borda-forte: rgba(255, 255, 255, .18);
+  --sombra-1: 0 1px 2px rgba(0, 0, 0, .4);
+  --sombra-2: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .35);
+  --sombra-3: 0 2px 6px rgba(0, 0, 0, .3), 0 24px 60px rgba(0, 0, 0, .55);
+  color-scheme: dark;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --t-rapida: 0ms; --t-media: 0ms; }
+}
